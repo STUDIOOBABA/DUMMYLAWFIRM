@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Doni AS &amp; Partners | Advocates &amp; Legal Consultant — Law Firm</title>
+  <meta name="description" content="Firma Hukum Doni AS & Partners — Solusi hukum profesional dengan integritas dan tanggung jawab." />
+  <link rel="icon" type="image/png" href="./img/Logo-Utama.png" />
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#0A0A0A', /* Hitam pekat */
+              900: '#3B0A12', /* Merah maroon gelap */
+              800: '#5C111C', /* Merah maroon medium */
+              700: '#7A1625', /* Merah maroon terang */
+            },
+            gold: {
+              400: '#E5C07B',
+              500: '#D4A853',
+              600: '#C5963D',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+    .tab-panel.active {
+      display: grid;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-bg {
+      background: linear-gradient(180deg, #3B0A12 0%, #0A0A0A 100%);
+    }
+    @media (min-width: 1024px) {
+      .hero-bg {
+        background: linear-gradient(95deg, #0A0A0A 0%, #3B0A12 52%, #5C111C 100%);
+      }
+    }
+    .portrait-fade {
+      -webkit-mask-image: linear-gradient(to top, transparent 0%, black 18%, black 100%);
+      mask-image: linear-gradient(to top, transparent 0%, black 18%, black 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Efek hover transparan 30% untuk semua tombol */
+    button,
+    .btn-hover {
+      transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    button:hover,
+    .btn-hover:hover {
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased overflow-x-hidden pb-20 sm:pb-0">
+
+  <!-- ================= 1. STICKY HEADER & NAVIGASI ================= -->
+  <header class="sticky top-0 z-50 bg-navy-950/95 backdrop-blur-md border-b border-gold-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between min-h-[7.5rem] sm:min-h-[11rem] py-3">
+        <!-- Logo Utama Website (2x Lebih Besar) -->
+        <a href="#beranda" class="flex items-center shrink-0 btn-hover">
+          <img src="./img/Logo-Utama.png"
+               alt="Logo Doni AS & Partners Law Firm"
+               class="h-24 sm:h-32 md:h-40 w-auto object-contain"
+               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <span class="hidden font-serif font-bold text-white text-lg sm:text-2xl tracking-wide whitespace-nowrap">DONI AS &amp; PARTNERS</span>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-200">
+          <a href="#beranda" class="text-gold-400 border-b border-gold-400 pb-0.5 hover:opacity-70 transition-opacity">Beranda</a>
+          <a href="#tentang" class="hover:text-gold-400 hover:opacity-70 transition">Tentang Kami</a>
+          <a href="#layanan" class="hover:text-gold-400 hover:opacity-70 transition">Layanan</a>
+          <a href="#program" class="hover:text-gold-400 hover:opacity-70 transition">Program Kerja</a>
+          <a href="#tim" class="hover:text-gold-400 hover:opacity-70 transition">Tim</a>
+          <a href="#klien" class="hover:text-gold-400 hover:opacity-70 transition">Klien</a>
+          <a href="#kontak" class="hover:text-gold-400 hover:opacity-70 transition">Kontak</a>
+        </nav>
+
+        <!-- CTA + Mobile Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="https://wa.me/6282114492900" target="_blank" rel="noopener noreferrer"
+             class="btn-hover hidden sm:inline-flex items-center gap-2 bg-gold-500 text-navy-950 text-sm font-semibold px-5 py-2.5 rounded shadow">
+            Konsultasi Sekarang
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" aria-expanded="false"
+                  class="lg:hidden p-2.5 -mr-1 rounded-lg text-slate-200 bg-navy-900/90 border border-gold-500/20">
+            <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-950 border-t border-gold-500/20 shadow-2xl">
+      <div class="px-4 py-4 space-y-1 text-base font-medium text-slate-200">
+        <a href="#beranda" class="mobile-link btn-hover block px-4 py-3 rounded-lg hover:bg-navy-900">Beranda</a>
+        <a href="#tentang" class="mobile-link btn-hover block px-4 py-3 rounded-lg hover:bg-navy-900">Tentang Kami</a>
+        <a href="#layanan" class="mobile-link btn-hover block px-4 py-3 rounded-lg hover:bg-navy-900">Layanan</a>
+        <a href="#program" class="mobile-link btn-hover block px-4 py-3 rounded-lg hover:bg-navy-900">Program Kerja</a>
+        <a href="#tim" class="mobile-link btn-hover block px-4 py-3 rounded-lg hover:bg-navy-900">Tim</a>
+        <a href="#klien" class="mobile-link btn-hover block px-4 py-3 rounded-lg hover:bg-navy-900">Klien</a>
+        <a href="#kontak" class="mobile-link btn-hover block px-4 py-3 rounded-lg hover:bg-navy-900">Kontak</a>
+        <div class="pt-3">
+          <a href="https://wa.me/6282114492900" target="_blank" rel="noopener noreferrer"
+             class="btn-hover block text-center bg-gold-500 text-navy-950 font-semibold px-4 py-3.5 rounded-lg shadow">
+            Konsultasi Sekarang via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 2. HERO SECTION ================= -->
+  <section id="beranda" class="hero-bg relative overflow-hidden text-white">
+    <!-- Foto Close-Up Pak-Doni.png lebih dekat ke teks hero di Desktop -->
+    <div class="hidden lg:flex items-end justify-end pointer-events-none absolute inset-y-0 right-[3%] lg:right-[6%] xl:right-[11%] w-[48%] xl:w-[44%] z-10">
+      <img src="./img/Pak-Doni.png"
+           alt="Doni Ahmad Solihin — Managing Partner"
+           class="portrait-fade w-full max-w-[680px] h-[108%] object-cover object-[50%_12%] scale-[1.16] origin-bottom-center rounded-t-2xl drop-shadow-2xl"
+           onerror="this.parentElement.style.display='none';" />
+    </div>
+
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-7 max-w-xl lg:pr-4">
+          <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-gold-400 mb-3 sm:mb-4">
+            Responsibility · Experience · Solutions · Integrity
+          </p>
+          <h1 class="font-serif text-[30px] leading-[1.18] sm:text-5xl lg:text-[52px] font-semibold sm:leading-[1.12] text-white">
+            Solusi Hukum Profesional dengan <span class="text-gold-400">Integritas</span> dan Tanggung Jawab
+          </h1>
+          <p class="mt-4 sm:mt-5 text-sm sm:text-base text-slate-200 leading-relaxed max-w-lg">
+            Firma Hukum Doni AS &amp; Partners — didirikan sejak 22 Desember 2019 oleh Doni Ahmad Solihin, A.md., S.H., M.H., CIRP. Melayani konsultasi hukum, bisnis, perusahaan, pidana, dan perdata secara litigasi maupun non-litigasi.
+          </p>
+          <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="https://wa.me/6282114492900" target="_blank" rel="noopener noreferrer"
+               class="btn-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold-500 text-navy-950 text-sm font-semibold px-6 py-3.5 rounded-lg shadow-lg">
+              Hubungi via WhatsApp
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#layanan"
+               class="btn-hover w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-gold-400/60 text-white text-sm font-semibold px-6 py-3.5 rounded-lg">
+              Lihat Layanan Kami
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Foto Close-Up khusus Mobile & Tablet -->
+        <div class="lg:hidden flex justify-center pt-2">
+          <img src="./img/Pak-Doni.png"
+               alt="Doni Ahmad Solihin — Managing Partner"
+               class="portrait-fade w-64 sm:w-80 max-h-80 object-cover object-[50%_12%] scale-105 rounded-t-2xl drop-shadow-2xl"
+               onerror="this.style.display='none';" />
+        </div>
+      </div>
+
+      <!-- Strip Nilai & Trust Card -->
+      <div class="mt-8 sm:mt-14 pt-6 sm:pt-8 border-t border-white/15 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+        <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-5">
+          <div>
+            <p class="text-gold-400 text-lg font-serif font-semibold">R</p>
+            <h3 class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mt-0.5">Responsibility</h3>
+            <p class="text-[11px] text-slate-300 mt-1 leading-snug">Tanggung jawab penuh dengan etos kerja profesional.</p>
+          </div>
+          <div>
+            <p class="text-gold-400 text-lg font-serif font-semibold">E</p>
+            <h3 class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mt-0.5">Experience</h3>
+            <p class="text-[11px] text-slate-300 mt-1 leading-snug">Berpengalaman di hukum, hubungan industrial &amp; keuangan.</p>
+          </div>
+          <div>
+            <p class="text-gold-400 text-lg font-serif font-semibold">S</p>
+            <h3 class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mt-0.5">Solutions</h3>
+            <p class="text-[11px] text-slate-300 mt-1 leading-snug">Jalan keluar terbaik dalam setiap penyelesaian kasus.</p>
+          </div>
+          <div>
+            <p class="text-gold-400 text-lg font-serif font-semibold">I</p>
+            <h3 class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white mt-0.5">Integrity</h3>
+            <p class="text-[11px] text-slate-300 mt-1 leading-snug">Integritas tinggi menjaga kredibilitas penanganan kasus.</p>
+          </div>
+        </div>
+
+        <!-- Floating White Trust Card -->
+        <div class="lg:col-span-4 bg-white text-navy-950 rounded-xl p-4 sm:p-5 shadow-2xl border border-gold-500/30 lg:relative lg:z-30">
+          <div class="flex items-center gap-1 text-gold-500 text-sm mb-1">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            <span class="ml-2 text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Legalitas Resmi</span>
+          </div>
+          <p class="text-xs font-bold text-navy-950">Terdaftar di Kemenkumham RI</p>
+          <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
+            No. AHU-0000026-AH.01.18 Tahun 2022 (Akta Notaris No. 10, 22 Des 2021) · UU No. 18 Tahun 2003 Tentang Advokat.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. TRUST & LEGALITAS BAR ================= -->
+  <section class="bg-slate-50 border-b border-slate-200 py-5 sm:py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 text-xs text-slate-600">
+        <div class="flex items-start gap-3">
+          <span class="w-2 h-2 rounded-full bg-gold-500 mt-1.5 shrink-0"></span>
+          <p><strong class="text-navy-950">Legalitas Resmi:</strong> No. AHU-0000026-AH.01.18 Tahun 2022 (7 Januari 2022, Akta Notaris No. 10 tanggal 22 Desember 2021).</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-2 h-2 rounded-full bg-gold-500 mt-1.5 shrink-0"></span>
+          <p><strong class="text-navy-950">Landasan Etika:</strong> Berpegang teguh pada UU No. 18 Tahun 2003 Tentang Advokat &amp; Kode Etik Advokat Indonesia.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="w-2 h-2 rounded-full bg-gold-500 mt-1.5 shrink-0"></span>
+          <p><strong class="text-navy-950">Jaminan Kerahasiaan:</strong> Komitmen penuh menjaga kerahasiaan klien dan keamanan data penting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. LAYANAN HUKUM (TEMA GOLD) ================= -->
+  <section id="layanan" class="py-12 sm:py-16 lg:py-24 bg-white scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-7 sm:mb-10">
+        <div class="max-w-2xl">
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Practice Areas</span>
+          <h2 class="mt-1.5 font-serif text-2xl sm:text-4xl font-semibold text-navy-950 leading-snug">
+            Layanan Hukum Komprehensif untuk <span class="text-gold-600">Individu &amp; Korporasi</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-md">
+          19 layanan hukum terstruktur dalam 3 kategori agar mudah dipindai dan sesuai kebutuhan Anda.
+        </p>
+      </div>
+
+      <!-- Tombol Tab (Semua bernuansa Gold + Hover Transparan 30%) -->
+      <div class="flex overflow-x-auto no-scrollbar gap-2.5 mb-6 sm:mb-8 pb-2 border-b border-gold-500/30">
+        <button type="button" data-tab="tab-bisnis"
+                class="tab-btn shrink-0 px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-gold-500 text-navy-950 border border-gold-500 shadow-sm whitespace-nowrap">
+          Hukum Bisnis, Korporasi &amp; Keuangan
+        </button>
+        <button type="button" data-tab="tab-litigasi"
+                class="tab-btn shrink-0 px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-gold-400/15 text-gold-600 border border-gold-500/50 whitespace-nowrap">
+          Litigasi &amp; Pidana
+        </button>
+        <button type="button" data-tab="tab-publik"
+                class="tab-btn shrink-0 px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-gold-400/15 text-gold-600 border border-gold-500/50 whitespace-nowrap">
+          Hukum Publik, Sosial &amp; Perorangan
+        </button>
+      </div>
+
+      <!-- Tab 1 (8 Layanan) -->
+      <div id="tab-bisnis" class="tab-panel active grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">01</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Hukum Perusahaan</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">02</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Hukum Perbankan</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">03</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Hak Kekayaan Intelektual</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">04</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Hukum Perburuhan</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">05</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Finance Accounting &amp; Tax</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">06</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Financial Plan</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">07</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Business Plan</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">08</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Operation &amp; HR</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+      </div>
+
+      <!-- Tab 2 (4 Layanan) -->
+      <div id="tab-litigasi" class="tab-panel grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">01</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Komersial &amp; Kriminal Litigasi</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">02</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Non-Litigasi</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">03</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Tindak Pidana Korupsi</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">04</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Sengketa Pilkada</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+      </div>
+
+      <!-- Tab 3 (7 Layanan) -->
+      <div id="tab-publik" class="tab-panel grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">01</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Hak Asasi Manusia</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">02</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Perlindungan Konsumen</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">03</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Tata Usaha Negara</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">04</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Hukum Lingkungan</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">05</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Hukum Agraria</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">06</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Hukum Perkawinan</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+        <div class="p-4 sm:p-6 rounded-xl bg-gold-500 text-navy-950 border border-gold-600 shadow-sm flex sm:block items-center justify-between gap-3">
+          <div class="flex sm:block items-center gap-3.5">
+            <div class="w-9 h-9 shrink-0 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center sm:mb-4 font-serif font-bold text-sm">07</div>
+            <h3 class="font-serif text-base sm:text-lg font-semibold text-navy-950">Hukum Keluarga</h3>
+          </div>
+          <p class="text-xs text-navy-950 font-bold sm:mt-4 shrink-0">→</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. PROGRAM KERJA UNGGULAN ================= -->
+  <section id="program" class="py-8 sm:py-12 bg-white scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 rounded-2xl p-6 sm:p-10 lg:p-12 text-white shadow-xl border border-gold-500/20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 divide-y md:divide-y-0 md:divide-x divide-gold-500/20">
+          <div class="pt-1 md:pt-0 md:pr-6">
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-gold-400">Legal Consultant</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">Penanganan perkara litigasi dan non-litigasi secara profesional.</p>
+          </div>
+          <div class="pt-5 md:pt-0 md:px-6">
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-gold-400">Legal Update</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">Edukasi hukum melalui artikel, opini, dan informasi peraturan teraktual.</p>
+          </div>
+          <div class="pt-5 md:pt-0 md:pl-6">
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-gold-400">Legal Training</h3>
+            <p class="mt-2 text-xs sm:text-sm text-slate-200 leading-relaxed">Program seminar dan pelatihan hukum untuk masyarakat luas maupun perusahaan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. TENTANG & TIM ADVOKAT ================= -->
+  <section id="tentang" class="py-12 sm:py-16 lg:py-24 bg-slate-50 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12" id="tim">
+        <div class="max-w-xl">
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Visi, Misi &amp; Tim Kami</span>
+          <h2 class="mt-1.5 font-serif text-2xl sm:text-4xl font-semibold text-navy-950">
+            Berpengalaman. Dihormati. <span class="text-gold-600">Berorientasi Solusi.</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 max-w-md">
+          Menghadirkan kenyamanan konsultasi bagi seluruh lapisan masyarakat serta pembelaan klien secara litigasi maupun non-litigasi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 flex items-center gap-4 shadow-sm">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-lg bg-navy-900 text-gold-400 font-serif text-lg sm:text-xl font-bold flex items-center justify-center">DA</div>
+          <div class="min-w-0">
+            <h3 class="font-serif text-sm sm:text-base font-bold text-navy-950 leading-snug">Doni Ahmad Solihin, A.md., S.H., M.H., CIRP.</h3>
+            <p class="text-[11px] sm:text-xs font-semibold text-gold-600 mt-1">Managing Partners</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 flex items-center gap-4 shadow-sm">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-lg bg-navy-900 text-gold-400 font-serif text-lg sm:text-xl font-bold flex items-center justify-center">MS</div>
+          <div class="min-w-0">
+            <h3 class="font-serif text-sm sm:text-base font-bold text-navy-950 leading-snug">Muhammad Saiful, S.H.</h3>
+            <p class="text-[11px] sm:text-xs font-semibold text-gold-600 mt-1">Advokat Partners</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 flex items-center gap-4 shadow-sm">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-lg bg-navy-900 text-gold-400 font-serif text-lg sm:text-xl font-bold flex items-center justify-center">RM</div>
+          <div class="min-w-0">
+            <h3 class="font-serif text-sm sm:text-base font-bold text-navy-950 leading-snug">Rizki Muhamad Ramdani., S.H., M.H.</h3>
+            <p class="text-[11px] sm:text-xs font-semibold text-gold-600 mt-1">Advokat Partners</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 flex items-center gap-4 shadow-sm">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-lg bg-navy-900 text-gold-400 font-serif text-lg sm:text-xl font-bold flex items-center justify-center">AY</div>
+          <div class="min-w-0">
+            <h3 class="font-serif text-sm sm:text-base font-bold text-navy-950 leading-snug">Ahmad Yophy Ariawan, S.E. Ak.</h3>
+            <p class="text-[11px] sm:text-xs font-semibold text-gold-600 mt-1">Managing Financial Firma</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 flex items-center gap-4 shadow-sm">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-lg bg-navy-900 text-gold-400 font-serif text-lg sm:text-xl font-bold flex items-center justify-center">B</div>
+          <div class="min-w-0">
+            <h3 class="font-serif text-sm sm:text-base font-bold text-navy-950 leading-snug">Berry</h3>
+            <p class="text-[11px] sm:text-xs font-semibold text-gold-600 mt-1">Asisten Advokat</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 flex items-center gap-4 shadow-sm">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 shrink-0 rounded-lg bg-navy-900 text-gold-400 font-serif text-lg sm:text-xl font-bold flex items-center justify-center">DR</div>
+          <div class="min-w-0">
+            <h3 class="font-serif text-sm sm:text-base font-bold text-navy-950 leading-snug">Dede Radika</h3>
+            <p class="text-[11px] sm:text-xs font-semibold text-gold-600 mt-1">Asisten Advokat</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. KLIEN & MITRA KERJA SAMA ================= -->
+  <section id="klien" class="py-12 sm:py-16 bg-white border-t border-slate-200 scroll-mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Kepercayaan</span>
+        <h2 class="mt-1.5 font-serif text-2xl sm:text-3xl font-semibold text-navy-950">Klien &amp; Mitra Kerja Sama</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
+        <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col items-center justify-center text-center gap-3 hover:border-gold-500 hover:shadow-sm transition">
+          <img src="./img/POHARYANTO.jpg" alt="PO. Haryanto" class="w-16 h-16 rounded-lg object-cover bg-slate-100 border border-slate-200" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=240&q=80';" />
+          <p class="text-xs sm:text-sm font-semibold text-navy-950 leading-snug">PO. Haryanto</p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col items-center justify-center text-center gap-3 hover:border-gold-500 hover:shadow-sm transition">
+          <img src="./img/panbrothers.png" alt="PT. Pan Brothers Tbk" class="w-16 h-16 rounded-lg object-cover bg-slate-100 border border-slate-200" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=240&q=80';" />
+          <p class="text-xs sm:text-sm font-semibold text-navy-950 leading-snug">PT. Pan Brothers Tbk</p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col items-center justify-center text-center gap-3 hover:border-gold-500 hover:shadow-sm transition">
+          <img src="./img/hollit-international.png" alt="Hollit International" class="w-16 h-16 rounded-lg object-cover bg-slate-100 border border-slate-200" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=240&q=80';" />
+          <p class="text-xs sm:text-sm font-semibold text-navy-950 leading-snug">Hollit International</p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col items-center justify-center text-center gap-3 hover:border-gold-500 hover:shadow-sm transition">
+          <img src="./img/pancaprima.png" alt="PT. Pancaprima Ekabrothers" class="w-16 h-16 rounded-lg object-cover bg-slate-100 border border-slate-200" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=240&q=80';" />
+          <p class="text-xs sm:text-sm font-semibold text-navy-950 leading-snug">PT. Pancaprima Ekabrothers</p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col items-center justify-center text-center gap-3 hover:border-gold-500 hover:shadow-sm transition">
+          <img src="./img/klien-general.png" alt="PT Ocean Asia Industry" class="w-16 h-16 rounded-lg object-cover bg-slate-100 border border-slate-200" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=240&q=80';" />
+          <p class="text-xs sm:text-sm font-semibold text-navy-950 leading-snug">PT Ocean Asia Industry</p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col items-center justify-center text-center gap-3 hover:border-gold-500 hover:shadow-sm transition">
+          <img src="./img/klien-general.png" alt="PT. Teodore Pan Garmindo" class="w-16 h-16 rounded-lg object-cover bg-slate-100 border border-slate-200" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=240&q=80';" />
+          <p class="text-xs sm:text-sm font-semibold text-navy-950 leading-snug">PT. Teodore Pan Garmindo</p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col items-center justify-center text-center gap-3 hover:border-gold-500 hover:shadow-sm transition">
+          <img src="./img/klien-general.png" alt="PT. Java Karta Indonesia" class="w-16 h-16 rounded-lg object-cover bg-slate-100 border border-slate-200" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=240&q=80';" />
+          <p class="text-xs sm:text-sm font-semibold text-navy-950 leading-snug">PT. Java Karta Indonesia</p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col items-center justify-center text-center gap-3 hover:border-gold-500 hover:shadow-sm transition">
+          <img src="./img/klien-general.png" alt="CV. Anjani Wijaya Tangerang" class="w-16 h-16 rounded-lg object-cover bg-slate-100 border border-slate-200" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=240&q=80';" />
+          <p class="text-xs sm:text-sm font-semibold text-navy-950 leading-snug">CV. Anjani Wijaya Tangerang</p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col items-center justify-center text-center gap-3 hover:border-gold-500 hover:shadow-sm transition">
+          <img src="./img/klien-general.png" alt="SM Lintang Gemilang" class="w-16 h-16 rounded-lg object-cover bg-slate-100 border border-slate-200" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=240&q=80';" />
+          <p class="text-xs sm:text-sm font-semibold text-navy-950 leading-snug">SM Lintang Gemilang</p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-white flex flex-col items-center justify-center text-center gap-3 hover:border-gold-500 hover:shadow-sm transition">
+          <img src="./img/klien-general.png" alt="PT Esa Berkat Pharma" class="w-16 h-16 rounded-lg object-cover bg-slate-100 border border-slate-200" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=240&q=80';" />
+          <p class="text-xs sm:text-sm font-semibold text-navy-950 leading-snug">PT Esa Berkat Pharma</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8. GALERI AKTIVITAS ================= -->
+  <section class="py-12 sm:py-16 bg-slate-50 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+        <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Track Record Visual</span>
+        <h2 class="mt-1.5 font-serif text-2xl sm:text-3xl font-semibold text-navy-950">Galeri Aktivitas</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <figure class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80" alt="Pendampingan Persidangan" class="w-full h-44 object-cover" loading="lazy" />
+          <figcaption class="p-3.5 sm:p-4 text-sm font-semibold text-navy-950">Pendampingan Persidangan</figcaption>
+        </figure>
+        <figure class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80" alt="Mediasi dan Negosiasi" class="w-full h-44 object-cover" loading="lazy" />
+          <figcaption class="p-3.5 sm:p-4 text-sm font-semibold text-navy-950">Mediasi &amp; Negosiasi</figcaption>
+        </figure>
+        <figure class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80" alt="Kunjungan Instansi" class="w-full h-44 object-cover" loading="lazy" />
+          <figcaption class="p-3.5 sm:p-4 text-sm font-semibold text-navy-950">Kunjungan Instansi</figcaption>
+        </figure>
+        <figure class="bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm">
+          <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80" alt="Forum Advokat" class="w-full h-44 object-cover" loading="lazy" />
+          <figcaption class="p-3.5 sm:p-4 text-sm font-semibold text-navy-950">Forum Advokat &amp; Pelatihan</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 9. CTA BANNER ================= -->
+  <section class="py-10 sm:py-12 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 rounded-2xl px-6 py-8 sm:px-8 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left text-white shadow-xl border border-gold-500/20">
+        <div>
+          <h2 class="font-serif text-xl sm:text-3xl font-semibold">Butuh Pendampingan atau Konsultasi Hukum?</h2>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1.5">Tim kami siap mendengarkan dan membantu Anda mengambil langkah hukum yang tepat.</p>
+        </div>
+        <a href="https://wa.me/6282114492900" target="_blank" rel="noopener noreferrer"
+           class="btn-hover w-full sm:w-auto shrink-0 bg-gold-500 text-navy-950 font-semibold text-sm px-7 py-3.5 rounded-lg shadow">
+          Konsultasi via WhatsApp →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 10. FOOTER KONTAK ================= -->
+  <footer id="kontak" class="bg-navy-950 text-slate-300 pt-12 sm:pt-14 pb-8 border-t border-gold-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pb-10 border-b border-white/10">
+        <!-- Brand & Logo Utama Footer (2x Lebih Besar) -->
+        <div>
+          <div class="mb-5">
+            <img src="./img/Logo-Utama.png"
+                 alt="Logo Doni AS & Partners"
+                 class="h-32 sm:h-40 w-auto object-contain"
+                 onerror="this.style.display='none';" />
+          </div>
+          <p class="text-xs leading-relaxed text-slate-400">
+            Firma Hukum Doni AS &amp; Partners (Advocates and Legal Consultant). Menjunjung tinggi integritas, pengalaman, solusi, dan tanggung jawab.
+          </p>
+        </div>
+
+        <!-- Layanan -->
+        <div>
+          <h3 class="text-sm font-bold text-white mb-3 sm:mb-4">Layanan Utama</h3>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#layanan" class="hover:text-gold-400 hover:opacity-70 transition">Hukum Bisnis &amp; Korporasi</a></li>
+            <li><a href="#layanan" class="hover:text-gold-400 hover:opacity-70 transition">Litigasi &amp; Pidana</a></li>
+            <li><a href="#layanan" class="hover:text-gold-400 hover:opacity-70 transition">Hukum Perburuhan &amp; Pajak</a></li>
+            <li><a href="#layanan" class="hover:text-gold-400 hover:opacity-70 transition">Hukum Agraria &amp; Keluarga</a></li>
+          </ul>
+        </div>
+
+        <!-- Media Sosial -->
+        <div>
+          <h3 class="text-sm font-bold text-white mb-3 sm:mb-4">Media Sosial</h3>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li>Instagram / FB: Lawfirmdoniaspartners / Doni Firm</li>
+            <li>YouTube: Doni AS &amp; Partners Lawfirm</li>
+            <li>LinkedIn: Doni AS Partners</li>
+          </ul>
+        </div>
+
+        <!-- Kontak -->
+        <div>
+          <h3 class="text-sm font-bold text-white mb-3 sm:mb-4">Kontak Kami</h3>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li>WhatsApp: <a href="https://wa.me/6282114492900" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:opacity-70 hover:underline transition">0821-1449-2900</a></li>
+            <li>Email: <a href="mailto:doniaspartners@gmail.com" class="text-gold-400 hover:opacity-70 hover:underline transition">doniaspartners@gmail.com</a></li>
+            <li>Kp. Garedog No. 37 Ds. Ranca Buaya, Kec. Jambe, Kab. Tangerang - Banten</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 text-center text-[11px] sm:text-xs text-slate-500">
+        &copy; 2026 Firma Hukum Doni AS &amp; Partners. Seluruh hak cipta dilindungi.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING WHATSAPP BAR (KHUSUS MOBILE) ================= -->
+  <div class="fixed bottom-0 inset-x-0 z-40 sm:hidden bg-navy-950/95 backdrop-blur-md border-t border-gold-500/20 px-4 py-2.5 flex items-center justify-between gap-3">
+    <div class="text-white leading-tight">
+      <p class="text-[10px] uppercase tracking-wider text-gold-400 font-semibold">Konsultasi Cepat</p>
+      <p class="text-xs font-medium">0821-1449-2900</p>
+    </div>
+    <a href="https://wa.me/6282114492900" target="_blank" rel="noopener noreferrer"
+       class="btn-hover bg-gold-500 text-navy-950 text-xs font-bold px-4 py-2.5 rounded-lg shadow whitespace-nowrap">
+      Chat WhatsApp →
+    </a>
+  </div>
+
+  <!-- ================= JAVASCRIPT VANILLA ================= -->
+  <script>
+    // Mobile Menu
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    mobileBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+      mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Tab Layanan (Tema Gold)
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+
+        tabBtns.forEach((b) => {
+          b.classList.remove('bg-gold-500', 'text-navy-950', 'border-gold-500', 'shadow-sm');
+          b.classList.add('bg-gold-400/15', 'text-gold-600', 'border-gold-500/50');
+        });
+
+        btn.classList.remove('bg-gold-400/15', 'text-gold-600', 'border-gold-500/50');
+        btn.classList.add('bg-gold-500', 'text-navy-950', 'border-gold-500', 'shadow-sm');
+
+        tabPanels.forEach((p) => p.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
